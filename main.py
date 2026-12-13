@@ -52,6 +52,17 @@ def validate(line: str) -> list[str]:
     return problems
 
 
+def reviewer_note(line: str) -> str:
+    """Console-only footnote, added on revision.
+
+    The entered review is unchanged; this just reports the word
+    count beside the character count so a human checking the run
+    can see both gate limits at a glance.
+    """
+    words = len(line.replace(RATING, "").split())
+    return f"{words}/{MAX_WORDS} words, rating {RATING}"
+
+
 def main() -> None:
     line = build_review()
     problems = validate(line)
@@ -60,7 +71,7 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(line)
-    print(f"wrote {len(line)} chars to {OUTPUT_PATH}")
+    print(f"wrote {len(line)} chars to {OUTPUT_PATH} ({reviewer_note(line)})")
 
 
 if __name__ == "__main__":
